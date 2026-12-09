@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – ReelSmith</title>
+<meta name="description" content="How ReelSmith, a desktop app that turns long videos into short clips, handles your videos and your YouTube account.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<style>
+:root{--ink:#111;--ink2:#4A4A4F;--rule:#E4E4E7;--accent:#FF4F00;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 var(--font)}
+.wrap{width:min(760px,100% - 40px);margin:0 auto;padding:40px 0 80px}
+header{display:flex;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:19px}
+header img{width:26px;height:26px}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.035em;line-height:1;margin:48px 0 10px}
+h2{font-size:21px;letter-spacing:-.015em;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--rule)}
+p,li{color:var(--ink2)}
+ul{padding-left:20px}
+a{color:var(--ink)}
+.meta{color:var(--ink2);font-size:15px}
+strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="index.html"><img src="assets/mark.svg" alt="">ReelSmith</a></header>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated 9 December 2026</p>
+
+  <p>ReelSmith is a desktop app for Windows that turns long videos into short captioned clips. It runs on your own computer. This policy explains what it does with your videos and, if you connect it, with your YouTube account.</p>
+
+  <h2>Your videos stay on your computer</h2>
+  <p>Transcription, clip picking, reframing and caption rendering all happen on your PC. ReelSmith has no servers and does not send your videos, transcripts or clips to its maker or to anyone else. Projects are stored in your Documents\ReelSmith folder, and you can delete them at any time from the app or by deleting that folder.</p>
+
+  <h2>What ReelSmith downloads</h2>
+  <ul>
+    <li><strong>Speech models</strong> from Hugging Face, once, so transcription can run offline.</li>
+    <li><strong>YouTube videos you paste a link to</strong>: their captions and the parts that become clips, saved only on your PC. Use this for videos you own or have permission to clip.</li>
+  </ul>
+
+  <h2>Connecting YouTube (optional)</h2>
+  <p>If you connect your YouTube channel, ReelSmith asks Google for two permissions:</p>
+  <ul>
+    <li><strong>Upload videos to your channel</strong> (youtube.upload), used only to upload clips you made, either when you click Upload or automatically if you turn that on.</li>
+    <li><strong>See your channel's name and picture</strong> (youtube.readonly), used only to show which channel you are connected to.</li>
+  </ul>
+  <p>You sign in on Google's own page in your browser; ReelSmith never sees your Google password. The sign-in token Google returns is stored on your PC, encrypted with Windows so that only your Windows account can read it. It is never sent anywhere except to Google when uploading.</p>
+  <p>ReelSmith does not read, change or delete your existing videos, comments, subscribers or any other account data.</p>
+  <p>ReelSmith's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Uploads are made through the YouTube API Services, so the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> also apply.</p>
+
+  <h2>Disconnecting</h2>
+  <p>Click Disconnect in ReelSmith's YouTube panel to delete the stored token and revoke it with Google. You can also remove ReelSmith's access at any time from your Google Account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+  <h2>No tracking</h2>
+  <p>ReelSmith has no analytics, advertising, accounts or telemetry. This website does not use cookies.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: use the support email shown on ReelSmith's Google sign-in screen.</p>
+</div>
+</body>
+</html>
