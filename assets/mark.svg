@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ReelSmith">
+  <rect x="3" y="18" width="58" height="28" fill="none" stroke="#111111" stroke-width="4"/>
+  <rect x="22" y="4" width="20" height="56" fill="#FF4F00"/>
+  <path d="M28 23v18l12-9z" fill="#FFFFFF"/>
+</svg>
