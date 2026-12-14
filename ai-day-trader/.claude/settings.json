@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./config/risk.toml)",
+      "Write(./config/risk.toml)",
+      "Read(./.env)",
+      "Edit(./.env)"
+    ]
+  }
+}

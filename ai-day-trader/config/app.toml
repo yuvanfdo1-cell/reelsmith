@@ -1,0 +1,45 @@
+# Application settings. Human-edited.
+
+[data]
+interval = "1h"                    # default bar interval for CSVs without a per-symbol override
+history_dir = "data/sample"
+forward_dir = "data/sample/forward"
+news_dir = "data/news"
+db_path = "data/journal.db"
+
+[watchlist]
+# symbol = asset class ("crypto" trades 24/7; "equity" uses NYSE hours, no holiday calendar)
+"SYNTH-BTC" = "crypto"
+"SYNTH-ETH" = "crypto"
+"SYNTH-ILLQ" = "crypto"
+"SYNTH-EQ" = "equity"
+
+[intervals]
+"SYNTH-EQ" = "30m"
+
+[scanner]
+lookback_bars = 24
+min_avg_volume = 50.0
+min_avg_dollar_volume = 250000.0
+min_price = 1.0
+
+[execution]
+fee_bps = 10.0                     # per side, on notional
+slippage_bps = 5.0                 # adverse, on market and stop fills
+
+[validation]
+dev_fraction = 0.6
+validation_fraction = 0.2          # holdout = the remainder (chronologically last)
+walk_forward_folds = 4
+cost_multipliers = [0.0, 1.0, 2.0, 3.0]
+min_trades = 10                    # across validation + holdout
+max_holdout_drawdown_pct = 15.0
+max_holdout_uses_per_dataset = 3   # distinct strategy versions allowed to touch one dataset's holdout
+
+[feeds]
+# Optional live PUBLIC market data. Off by default. Never used for orders.
+ccxt_enabled = false
+ccxt_exchange = "kraken"
+max_api_calls_per_day = 500
+max_retries = 2
+timeout_seconds = 10

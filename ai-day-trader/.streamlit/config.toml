@@ -1,0 +1,12 @@
+[browser]
+gatherUsageStats = false   # no telemetry: the app runs offline
+
+[server]
+headless = false
+
+[theme]
+base = "light"
+primaryColor = "#E8590C"
+backgroundColor = "#F6F0E1"
+secondaryBackgroundColor = "#FBF7EE"
+textColor = "#141414"
