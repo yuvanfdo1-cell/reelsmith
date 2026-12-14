@@ -111,3 +111,27 @@ def test_store_controls_fail_closed(tmp_path):
     s = Store(tmp_path / "c.db")
     s.path = str(tmp_path / "missing_dir" / "x.db")   # unreadable
     assert s.read_controls() == Controls(paused=True, kill_switch=True)
+
+
+AFFIRMATIVE = ("is approved", "covered by cash", "equals the last completed close", "not in the future",
+               "refer to the same symbol", "no open or pending", "can be exited")
+
+
+def test_failed_checks_never_read_as_passes(risk):
+    """A veto reason must describe the failure, not the passing condition."""
+    cases = [
+        run(risk, approved=False),
+        run(risk, v=view(open_symbols=frozenset({"X"}))),
+        run(risk, s=sig(entry_ref=100.5)),
+        run(risk, s=sig(stop=101.0)),
+        run(risk, s=sig(as_of_utc=NOW + H), r=rep(as_of_utc=NOW + H)),
+        run(risk, s=sig(symbol="Y")),
+        run(risk, s=sig(action="EXIT", entry_ref=None, stop=None, target=None)),
+    ]
+    for d in cases:
+        assert not d.approved
+        for c in d.checks:
+            if not c.passed:
+                assert not any(a in c.detail for a in AFFIRMATIVE), (c.name, c.detail)
+    assert "NOT approved" in " ".join(cases[0].reasons)
+

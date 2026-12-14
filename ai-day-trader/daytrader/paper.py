@@ -77,7 +77,7 @@ class PaperSession:
         else:
             from .config import load_strategy
             p, _ = load_strategy()
-            label, approved = "none-approved", False
+            label, approved = p.version_label, False
         eng = Engine(self.risk, p, label, self.app.fee_bps, self.app.slippage_bps, self.origin,
                      version_approved=approved, controls_fn=self.store.read_controls, portfolio=self.pf)
         n_fills, n_trades, n_rej = len(self.pf.fills), len(self.pf.trades), len(self.pf.rejections)

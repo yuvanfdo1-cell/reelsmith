@@ -54,23 +54,28 @@ def evaluate(sig: Signal, rep: AnalystReport, pf: PortfolioView, cfg: RiskConfig
 def _evaluate(sig, rep, pf, cfg, controls, now, interval, asset_class, fee_bps, slip_bps, version_approved):
     checks: list[RiskCheck] = []
 
-    def chk(name: str, ok: bool, detail: str) -> None:
-        checks.append(RiskCheck(name=name, passed=bool(ok), detail=detail))
+    def chk(name: str, ok: bool, detail: str, fail: str | None = None) -> None:
+        """`detail` describes a pass; `fail` (if given) is shown instead when the check fails."""
+        checks.append(RiskCheck(name=name, passed=bool(ok), detail=detail if ok or fail is None else fail))
 
     if sig.action == "ABSTAIN":
         return RiskDecision(symbol=sig.symbol, as_of_utc=now, action=sig.action, approved=False,
                             checks=[], reasons=["nothing to approve (abstain)"])
 
     if sig.action == "EXIT":
-        chk("position_exists", sig.symbol in pf.open_symbols, "exits are allowed whenever a position is open")
+        chk("position_exists", sig.symbol in pf.open_symbols, f"open {sig.symbol} position can be exited",
+            f"no open {sig.symbol} position to exit")
         ok = all(c.passed for c in checks)
         return RiskDecision(symbol=sig.symbol, as_of_utc=now, action=sig.action, approved=ok, checks=checks,
                             reasons=[] if ok else ["no open position to exit"])
 
     # ---- ENTER_LONG
     chk("signal_matches_data", sig.symbol == rep.symbol and sig.as_of_utc == rep.as_of_utc,
-        "signal and analyst report refer to the same symbol and time")
-    chk("not_from_future", sig.as_of_utc <= now, f"signal time {sig.as_of_utc:%Y-%m-%d %H:%M} <= now")
+        "signal and analyst report refer to the same symbol and time",
+        f"signal ({sig.symbol} {sig.as_of_utc:%Y-%m-%d %H:%M}) does not match the analyst report "
+        f"({rep.symbol} {rep.as_of_utc:%Y-%m-%d %H:%M})")
+    chk("not_from_future", sig.as_of_utc <= now, f"signal time {sig.as_of_utc:%Y-%m-%d %H:%M} is not in the future",
+        f"signal time {sig.as_of_utc:%Y-%m-%d %H:%M} is after now ({now:%Y-%m-%d %H:%M})")
     last_close_t = candle_close(rep.last_completed_bar_utc, interval, asset_class)
     age = (now - last_close_t) / interval
     chk("fresh_data", 0 <= age <= cfg.max_stale_bars,
@@ -80,11 +85,13 @@ def _evaluate(sig, rep, pf, cfg, controls, now, interval, asset_class, fee_bps, 
 
     e, s, t = sig.entry_ref, sig.stop, sig.target
     finite = all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in (e, s, t))
-    chk("levels_valid", finite and s < e < t, f"stop {s} < entry {e} < target {t}")
+    chk("levels_valid", finite and s < e < t, f"stop {s} < entry {e} < target {t}",
+        f"invalid levels: need stop < entry < target and all positive; got stop {s}, entry {e}, target {t}")
     if not finite or not (s < e < t):
         return _reject(sig, now, checks)
     chk("entry_matches_close", abs(e - rep.last_close) <= 1e-9 * max(1.0, abs(e)),
-        "entry reference equals the last completed close")
+        "entry reference equals the last completed close",
+        f"entry reference {e} differs from the last completed close {rep.last_close}")
     rr = (t - e) / (e - s)
     chk("reward_risk", rr >= cfg.min_reward_risk, f"reward:risk {rr:.2f} (min {cfg.min_reward_risk})")
 
@@ -96,7 +103,9 @@ def _evaluate(sig, rep, pf, cfg, controls, now, interval, asset_class, fee_bps, 
     else:
         chk("market_hours", True, "24/7 market")
 
-    chk("strategy_approved", version_approved, f"strategy {sig.strategy_version} approved for this mode")
+    chk("strategy_approved", version_approved, f"strategy {sig.strategy_version} is approved for this mode",
+        f"strategy {sig.strategy_version} is NOT approved; a validated version needs a named human's "
+        "approval before paper entries")
     chk("not_paused", not controls.paused, "new entries paused by human" if controls.paused else "running")
     chk("kill_switch_off", not controls.kill_switch, "KILL SWITCH engaged" if controls.kill_switch else "off")
     chk("drawdown_ok", not pf.halted_drawdown,
@@ -104,7 +113,7 @@ def _evaluate(sig, rep, pf, cfg, controls, now, interval, asset_class, fee_bps, 
     chk("daily_loss_ok", not pf.halted_daily,
         f"today's loss {pf.daily_loss_pct:.2f}% (halt at {cfg.daily_loss_limit_pct}%)")
     chk("one_position_per_symbol", sig.symbol not in pf.open_symbols and sig.symbol not in pf.pending_symbols,
-        "no open or pending position in this symbol")
+        f"no open or pending {sig.symbol} position", f"already have an open or pending {sig.symbol} position")
     n_open = len(pf.open_symbols | pf.pending_symbols)
     chk("max_open_positions", n_open < cfg.max_open_positions, f"{n_open} open/pending (max {cfg.max_open_positions})")
 
@@ -122,7 +131,8 @@ def _evaluate(sig, rep, pf, cfg, controls, now, interval, asset_class, fee_bps, 
         q = math.floor(q)
     chk("exposure_room", q_exp > 0, f"gross exposure {pf.gross_exposure:,.0f} of "
         f"{pf.equity * cfg.max_gross_exposure_pct / 100:,.0f} allowed")
-    chk("no_leverage", q * est_fill * (1 + fee) <= pf.cash + 1e-9, "notional + fees covered by cash")
+    chk("no_leverage", q * est_fill * (1 + fee) <= pf.cash + 1e-9, "notional + fees covered by cash",
+        f"notional + fees {q * est_fill * (1 + fee):,.2f} exceed cash {pf.cash:,.2f}")
     chk("min_size", q * est_fill >= MIN_NOTIONAL, f"size {q:.6g} units (~{q * est_fill:,.2f} notional)")
 
     if not all(c.passed for c in checks):
