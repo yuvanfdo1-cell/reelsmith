@@ -1,0 +1,16 @@
+# Educational baseline: simple moving-average crossover, long only.
+# NOT a recommendation. Freeze these rules before testing.
+name = "sma_crossover"
+version_label = "v1-baseline"
+fast = 10
+slow = 30
+atr_period = 14
+stop_atr_mult = 2.0
+target_atr_mult = 4.0
+
+# Bounds the Reviewer may propose within. Anything outside is rejected.
+[bounds]
+fast = [5, 20]
+slow = [20, 60]
+stop_atr_mult = [1.0, 4.0]
+target_atr_mult = [2.0, 8.0]

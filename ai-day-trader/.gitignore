@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/journal.db
+data/*.db
+reports/*.json
+!reports/.gitkeep
+.claude/settings.local.json

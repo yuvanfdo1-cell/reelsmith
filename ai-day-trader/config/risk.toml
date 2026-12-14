@@ -1,0 +1,19 @@
+# RISK SETTINGS — edited by a HUMAN only.
+# Agents (Claude Code subagents or code roles) must never modify this file.
+# The app loads it into a frozen (immutable) object at startup; changes need a restart.
+# Every limit applies to SIMULATED (paper) trading only. There is no live trading.
+
+starting_equity = 10000.0          # simulated account currency
+max_risk_per_trade_pct = 0.5       # % of equity lost if the stop fills exactly at the stop price
+max_position_pct = 20.0            # max notional of one position, % of equity
+max_gross_exposure_pct = 60.0      # max total notional of all open positions, % of equity
+max_open_positions = 3
+max_drawdown_pct = 10.0            # peak-to-trough equity drop that HALTS new entries (sticky)
+daily_loss_limit_pct = 3.0         # loss since UTC-day start that halts new entries for that day
+leverage_allowed = false           # must stay false: notional + fees must be covered by cash
+allow_short = false                # long-only baseline
+min_reward_risk = 1.5              # (target - entry) / (entry - stop) must be >= this
+max_stale_bars = 1.5               # reject if newest completed candle is older than N intervals
+max_gaps_in_lookback = 0           # reject if missing candles inside the indicator lookback window
+no_entries_last_minutes = 30       # equities: no new entries this close to the session close
+flatten_equities_at_close = true   # equities: simulated exit at the last session bar's close
