@@ -39,6 +39,19 @@ In PowerShell, activate with `.venv\Scripts\Activate.ps1`. If scripts are blocke
 Next time, just `cd ai-day-trader`, activate the venv, and run `python -m streamlit run app.py`.
 Stop the app with `Ctrl+C`.
 
+### Double-click shortcut (easiest)
+After you've downloaded the project once, you never need the terminal again:
+
+- **Mac:** double-click **`Start AI Day Trader.command`** in the `ai-day-trader` folder.
+  If macOS says it can't verify the developer, right-click the file, choose **Open**, then **Open** again (needed once).
+  To put it on your Desktop or Dock: right-click → **Make Alias**, drag the alias to the Desktop, or drag the
+  file onto the right side of the Dock.
+- **Windows:** double-click **`Start AI Day Trader.bat`**. If SmartScreen warns you, click **More info → Run anyway** (once).
+  To put it on your Desktop: right-click the file → **Show more options → Send to → Desktop (create shortcut)**.
+
+The first launch sets things up by itself (a few minutes), then your browser opens the app. Later launches start in
+seconds. Close the black window to stop the app. Python 3.11 or newer must be installed first.
+
 ### Headless (no browser)
 ```bash
 python -m daytrader backtest          # validate the baseline and store the report

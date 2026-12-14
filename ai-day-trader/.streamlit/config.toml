@@ -2,7 +2,7 @@
 gatherUsageStats = false   # no telemetry: the app runs offline
 
 [server]
-headless = false
+headless = true    # no first-run email prompt; launchers open the browser
 
 [theme]
 base = "light"
